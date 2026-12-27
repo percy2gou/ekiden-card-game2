@@ -1,0 +1,311 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>箱根駅伝カードバトル</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#14213d">
+<meta name="claude:search" content="第95〜102回の箱根駅伝の区間記録をトレーディングカードにした駅伝ゲーム。2〜20人で端末を回し、区間ごとに選手カードとアイテムカードを引き、通過順位を見ながら総合タイムで勝負します。">
+<style>
+:root{--bg:#eef1ec;--fg:#14213d;--card:#fff;--line:#c5ccc0;--ac:#b5172f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111a2b;--fg:#eef1ec;--card:#1c2840;--line:#3a4a68;--ac:#ff6b7d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111a2b;--fg:#eef1ec;--card:#1c2840;--line:#3a4a68;--ac:#ff6b7d}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:980px;margin:auto;padding:16px}
+h1{font-family:"Hiragino Mincho ProN",serif;border-left:12px solid var(--ac);padding-left:10px;font-size:1.5rem}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+button.go{background:var(--ac);color:var(--bg);font-weight:bold}button:disabled{opacity:.5}
+.card{background:var(--card);border:6px solid var(--ac);border-radius:16px;padding:14px;max-width:300px;margin:12px auto;box-shadow:inset 0 0 0 2px var(--line)}
+.card b{display:block;font-size:1.5rem}.time{font:bold 2.4rem serif;text-align:center}
+.items{display:flex;flex-wrap:wrap;gap:6px}.items [aria-pressed=true]{outline:3px solid var(--ac)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}td{border-bottom:1px solid var(--line);padding:3px}tr.me{font-weight:bold;color:var(--ac)}
+input,select{font:inherit;margin:3px;padding:7px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.deck{display:block;margin:16px auto;width:200px;height:270px;font-weight:bold;border:4px solid var(--card);border-radius:16px;color:#fff;background:repeating-linear-gradient(45deg,#14213d 0 12px,#b5172f 12px 24px);box-shadow:5px 5px 0 var(--card),6px 6px 0 var(--line),11px 11px 0 var(--card),12px 12px 0 var(--line);text-shadow:0 1px 4px #000}
+.card{min-height:220px}.card.bad{border-color:#5b5f97}.flip{animation:flip .9s ease-out}
+@keyframes flip{0%{transform:translateY(-60px) rotateY(180deg) scale(.6);filter:brightness(0)}50%{transform:translateY(-20px) rotateY(90deg);filter:brightness(0)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.flip{animation:none}}
+.ctl{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:2}.ctl p{margin:4px 0}
+.tv{background:#0b1530;color:#fff;margin:10px 0;border-radius:6px;overflow:hidden;font-variant-numeric:tabular-nums}
+.tv h3{margin:0;padding:6px 8px;font-size:14px;background:linear-gradient(90deg,#8f0f24,#14213d)}.tv h3 span{background:#fff;color:#8f0f24;padding:1px 7px;margin-right:8px}
+.row{display:grid;grid-template-columns:2em 1.3em minmax(0,1fr) 7.2em;gap:6px;align-items:center;padding:4px 8px;border-top:1px solid #2b3a66}
+.row b{background:#fff;color:#0b1530;text-align:center;border-radius:3px}.row div{font-weight:bold}.row small{display:block;font-weight:normal;font-size:11px;color:#c3cbe0}
+.row time{text-align:right;font-weight:bold}.row .leg{color:#ffe14d}.head{font-size:11px;color:#c3cbe0}.head i{font-style:normal}.up{color:#ff5468}.dn{color:#54a8ff}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 10px;align-items:start}.solo h3,.best h3{background:linear-gradient(90deg,#7a5b00,#14213d)}.best{border:2px solid #ffe14d}.solo time,.best time{color:#ffe14d}
+.row time small{color:#c3cbe0}.row time small.in{color:#7ee08a}.row time small.out{color:#ffb35c}
+.seeded>.row:nth-child(11),.seeded>.tv:first-child>.row:nth-child(11){border-bottom:3px solid #7ee08a}
+.card{padding:0;border:0;box-shadow:0 8px 20px #0005;overflow:hidden;text-align:center;border-radius:18px}
+.uni{border:8px solid var(--u);border-radius:18px;background:#fff;color:#14213d}
+.uni header{display:flex;align-items:center;gap:10px;padding:10px;background:var(--u);color:#fff;font-size:1.25rem;font-weight:bold;text-align:left}
+.uni header small{display:block;font-size:12px;font-weight:normal}.em{width:56px;flex:none}
+.uni .body{padding:12px 10px;background:linear-gradient(155deg,transparent 40%,color-mix(in srgb,var(--u) 20%,transparent) 40% 58%,transparent 58%)}
+.uni b{font-size:1.8rem}.uni .time{color:var(--u);font-size:2.8rem}.uni p{margin:6px 0}.uni .fx{background:var(--u);color:#fff;border-radius:6px;padding:4px;font-weight:bold}
+.item{--c:#1d7a55;border:8px solid var(--c);border-radius:18px;background:#fff;color:#14213d;padding-bottom:12px}
+.item.sr{--c:#a87b00;background:linear-gradient(135deg,#fff 30%,#ffe9a3 50%,#fff 70%)}.item.r{--c:#2866b0}.item.ng{--c:#5b3a78;background:#f1eafa}
+.item header{display:flex;justify-content:space-between;background:var(--c);color:#fff;padding:4px 10px;font-weight:bold}
+.item i{display:block;font-size:4.5rem;font-style:normal;line-height:1.5}.item b{font-size:1.45rem}.item .time{color:var(--c)}.item small{display:block;padding:0 8px}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;background:#14213d;border-radius:12px;padding:12px 8px 16px;margin-bottom:10px;border-bottom:6px solid #e8c45a}.hero::before{content:"";position:absolute;left:-10%;top:40%;width:120%;height:22px;background:#b5172f;transform:rotate(-9deg)}.hero>*{position:relative;display:block}.hero h1{border:0;padding:0;margin:2px 0;font-size:1.7rem;text-shadow:0 2px 4px #000}.hero small,.hero span{letter-spacing:.15em;font-weight:bold}
+#course{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}#course ol{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;list-style:none;margin:0;padding:0}#course li{height:44px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;border-bottom:8px solid var(--line)}#course li.past{border-color:#b5172f}#course li.now{border-color:#e8c45a;font-size:14px;background:#e8c45a33;border-radius:6px 6px 0 0}#course p{margin:4px 0 0;text-align:center}.way{display:flex;justify-content:space-between;font-size:11px;font-weight:bold;color:var(--ac)}
+#app h2{background:#14213d;color:#fff;border-left:10px solid #b5172f;border-radius:4px;padding:6px 12px;font-size:1.15rem}
+button.go{display:block;width:100%;max-width:360px;margin:8px auto;padding:14px;font-size:1.1rem;border-radius:999px;border:3px solid #e8c45a;background:#b5172f;color:#fff}.ctl button.go{display:inline-block;width:auto;padding:8px 16px;font-size:1rem}
+#app>p,#names,#cpus{text-align:center}#app label{font-weight:bold}
+</style></head><body><main><div class="hero"><small>東京 大手町 ⇄ 箱根 芦ノ湖</small><h1>箱根駅伝カードバトル</h1><span>たすきをつなげ！</span></div><nav id="course" aria-label="コースの進み具合" hidden></nav><div id="app"></div><div id="log"></div></main><script>
+// 区間タイムは mmss（6028 = 1時間00分28秒）。第95〜102回
+const D101=`青山学院大|宇田川瞬矢6251 黒田朝日6544 鶴川正也6151 太田蒼生6024 若林宏樹6911 野村昭夢5647 白石光星6310 塩出翔太6414 田中悠登6840 小河原陽琉6827
+駒澤大|帰山侑大6239 篠原倖太朗6614 谷中晴6205 桑田駿介6124 山川拓馬7055 伊藤蒼唯5738 佐藤圭汰6043 安原海晴6432 村上響6904 小山翔也6854
+國學院大|野中恒亨6247 平林清澄6638 山本歩夢6154 青木瑠郁6109 高山豪起7258 嘉数純平5941 辻原輝6221 佐藤快成6446 上原琉翔6908 吉田蔵之介6925
+早稲田大|間瀬田純平6244 山口智規6701 山口竣平6115 長屋匡起6200 工藤慎作6931 山﨑一吹5845 伊藤大志6336 伊福陽太6554 石塚陽士7036 菅野雄太6936
+中央大|吉居駿恭6107 溜池一太6639 本間颯6016 白川陽大6203 園木大斗7143 浦田優斗5849 岡田開成6307 佐藤大介6951 吉中祐太6946 藤田大智6928
+城西大|久保出雄太6251 V.キムタイ6655 平林樹6228 林晃耀6254 斎藤将也7050 小林竜輝5806 三宅駿6429 岩田真之6621 桜井優我6827 中島巨翔6948
+創価大|齊藤大空6302 吉田響6543 S.ムチーニ6051 野沢悠真6144 山口翔輝7218 川上翔太5933 織橋巧6309 石丸修那6554 吉田凌7020 小池莉希7101
+東京国際大|木村海斗6255 R.エティーリ6531 佐藤榛紀6329 大林洸己6235 楠木悠人7404 中山拓真5900 冨永昌輝6230 益田郁也6612 菅野裕二郎6901 大村良紀6938
+東洋大|小林亮太6252 緒方澪那斗6850 迎暖人6240 岸本遼太郎6115 宮崎優7216 西村真周5856 内堀勇6416 網本佳悟6418 吉田周6922 薄根大河7011
+帝京大|島田晃希6245 山中博生6622 柴戸遼太6356 尾崎仁哉6316 楠岡由浩7309 廣田陸5813 福田翔6319 高島大空6447 小林大晟6903 小林咲冴7008
+順天堂大|浅井皓貴6252 玉目陸6822 海老澤憲伸6246 堀越翔人6148 川原琉人7252 林龍正5855 吉岡大翔6221 荒牧琢登6514 石岡大侑6946 古川達也7009
+日本体育大|平島龍斗6241 山崎丞6844 富永椋太6245 田島駿介6135 浦上和樹7219 石川龍芽5952 住原聡太6256 分須尊紀6432 山口廉6959 二村昇太朗7100
+立教大|吉屋佑晟6256 馬場賢人6632 稲塚大祐6321 林虎大朗6309 山本羅生7129 原田颯大5919 小倉史也6454 山口史朗6441 安藤圭佑7006 永井駿7154
+中央学院大|堀田晟礼6253 吉田礼志6624 市川大世6402 太田翔6331 柴田大輝7147 小松裕大朗5907 坂本駿6430 黒谷優6548 長部虎太郎7134 近田陽路7037
+法政大|武田和馬6256 小泉樹6757 矢原倖瑛6339 花岡慶次6411 野田晶斗7243 湯田陽平兵5951 宮岡幸大6300 安澤駿空6606 清水郁杜7020 行天陽虹7234
+関東学生連合|片川祐大@亜細亜大6256 森川蒼太@流通経済大6858 小山洋生@筑波大6255 溝上稜斗@明治大6354 佐藤我駆人@駿河台大7422 横田星那@国士舘大5938 栗原舜@明治学院大6436 秋吉拓真@東京大6445 古川大晃@東京大大学院7152 福本陽樹@武蔵野学院大7257
+神奈川大|大岩蓮6351 宮本陽叶6829 酒井健成6351 近藤大智6421 三原涼雅7307 上田航大5849 新妻玲旺6523 西坂昂也6626 志食隆希7007 滝本朗史7304
+専修大|新井友裕6332 D.マイナ6729 上山詩樹6310 手塚太一6451 田口萩太7748 丹柊太郎5936 具志堅一斗6426 犬塚知宏6615 大田和一斗7036 藁科健斗7110
+山梨学院大|平八重充希6248 J.ムトゥク6655 村上大樹6420 和田瑛登6457 弓削征慶7203 大西陸6134 大杉亮太朗6448 阿部紘也6425 徳田秋斗7312 土器屋快都7438
+大東文化大|大濱逞真6250 棟方一楽6829 入濵輝大6306 西代雄豪6351 中澤真大7529 小田恭平5937 宮倉騎士6649 西川千青6642 大谷章紘7203 庄司瑞輝7143
+日本大|安藤風羽6317 S.キップケメイ6731 冨田悠晟6500 大仲竜平6413 鈴木孔士7303 山口月暉6050 長谷川豊樹6712 大橋優6713 小路翔琉7217 山口彰太7114`;
+const D100=`青山学院大|荒巻朋熙6137 黒田朝日6607 太田蒼生5947 佐藤一世6110 若林宏樹6932 野村昭夢5814 山内健登6246 塩出翔太6400 倉本玄太6851 宇田川瞬矢6921
+駒澤大|篠原倖太朗6102 鈴木芽吹6620 佐藤圭汰6013 山川拓馬6232 金子伊吹7044 帰山侑大5953 安原太陽6313 赤星雄斗6449 花尾恭輔6941 庭瀬俊輝6933
+城西大|野村颯斗6126 斎藤将也6715 V.キムタイ6129 山中秀真6206 山本唯翔6914 久保出雄太5955 林晃耀6324 小田伊織6625 平林樹7020 中田侑希7052
+東洋大|九嶋恵舜6208 梅崎蓮6645 小林亮太6203 松山和希6137 緒方澪那斗7246 西村真周5858 熊﨑貴哉6503 村上太一6524 吉田周6912 岸本遼太郎6851
+國學院大|伊地知賢造6235 平林清澄6626 青木瑠郁6156 辻原輝6159 上原琉翔7411 後村光星5937 田中愛睦6329 鎌田匠馬6458 吉田蔵之介7001 高山豪起7015
+法政大|宮岡幸大6203 松永伶6733 野田晶斗6407 小泉樹6248 細迫海気7232 武田和馬5802 矢原倖瑛6344 清水郁杜6521 稲毛崇斗6951 宗像直輝7034
+早稲田大|間瀬田純平6153 山口智規6631 辻文哉6239 石塚陽士6250 工藤慎作7212 栁本匡哉6102 諸冨湧6430 伊福陽太6456 菖蒲敦司7022 菅野雄太6945
+創価大|桑田大輔6125 S.ムチーニ6643 山森龍暁6419 野沢悠真6303 吉田響7238 川上翔太5815 石丸惇那6342 小池莉希6616 吉田凌7044 上杉祥大7016
+帝京大|西脇翔太6136 山中博生6810 柴戸遼太6257 末次海斗6235 尾崎仁哉7505 大吉優亮6034 小野隆一朗6244 島田晃希6513 小林大晟6930 日高拓夢7058
+大東文化大|西川千青6157 久保田徹6735 入濵輝大6402 西代雄豪6339 菊地駿介7141 佐竹勇樹5824 小田恭平6327 P.ワンジル6940 大谷章紘7017 佐々木真人7000
+東海大|兵藤ジュダ6133 花岡寿哉6737 鈴木天智6359 野島健太6304 喜早駿介7520 梶谷優斗5906 石原翔太郎6436 南坂柚汰6501 竹割真7022 ロホマン シュモン7114
+国士舘大|山本龍神6310 P.カマウ6822 生駒直幸6345 西田大智6245 山本雷我7218 勝部愛大6047 瀬川翔誠6351 生田目惇6548 川勝悠雅7026 鈴木伸弥7040
+中央大|溜池一太6251 吉居大和6804 中野翔太6433 湯浅仁6144 山﨑草太7323 浦田優斗5837 吉居駿恭6227 阿部陽樹6854 白川陽大7114 柴田大地7011
+立教大|林虎大朗6247 國安広人6954 馬場賢人6248 中山凜斗6245 山本羅生7323 原田颯大5948 吉屋佑晟6503 稲塚大祐6533 安藤圭佑7134 関口絢太6929
+日本大|西村翔太6128 S.キップケメイ6731 安藤風羽6156 久保昇陽6616 大橋優7440 山口月暉6054 下尾悠真6442 鈴木孔士6600 中澤星音7143 大仲竜平7056
+日本体育大|平島龍斗6336 山口廉7054 漆畑徳輝6345 大森椋太6420 三好紘生7300 富永椋太6030 田島駿介6344 分須尊紀6440 田中慎梧7204 住原聡太6957
+順天堂大|三浦龍司6138 浅井皓貴6903 海老澤憲伸6357 吉岡大翔6233 石井一希7306 氷見哲太6046 内田征冶6556 森本喜道6707 藤原優希7120 斎藤舜太7116
+駿河台大|S.レマイヤン6134 新山舜心7013 古橋希翁6411 東泉大河6252 倉島啓人7201 塩路悠耀6144 藤井空大6539 岡﨑樹6537 長田拓巳7240 久保俊翔7027
+中央学院大|稲見峻6253 吉田礼志6759 伊藤秀虎6442 黒岩勇禅6232 柴田大輝7336 小松裕大朗6041 工藤巧夢6400 黒谷優6619 近田陽路7424 飯塚達也7020
+明治大|大湊柊翔6137 児玉真輝7115 杉彩文海6330 森下翔太6546 吉川響7513 堀颯介5852 尾﨑健斗6438 綾一輝6442 鈴木祐太7013 古井康介7142
+神奈川大|巻田理空6259 小林篤貴6858 宇津野篤6326 宮本陽叶6454 大泉真尋7533 大岩歩夢5840 新妻玲旺6457 高橋銀河6725 佐々木亮輔7035 酒井健成7010
+東京農業大|高槻芳照6145 並木寧音6703 長谷部慎6640 原田洋輔6354 吉村颯斗7411 植月俊太6130 前田和摩6413 圓谷吏生6717 深堀優6940 栗本航希7303
+山梨学院大|北村惇生6213 B.キピエゴ6722 髙木翔瑛6524 和田瑛登6307 弓削征慶7259 髙田尚暉6120 徳田秋斗6632 新本駿6717 平八重充希7354 占部大和7103`;
+const D99=`駒澤大|円健介6253 田澤廉6634 篠原倖太朗6158 鈴木芽吹6100 山川拓馬7045 伊藤蒼唯5822 安原太陽6318 赤星雄斗6437 山野力6826 青柿響6918
+中央大|溜池一太6302 吉居大和6622 中野翔太6151 吉居駿恭6149 阿部陽樹7036 若林陽大5839 白川陽大6315 中澤雄大6458 湯浅仁6854 助川拓海6927
+青山学院大|目片将大6304 近藤幸太郎6624 横田俊吾6223 太田蒼生6035 脇田幸太朗7247 西川魁星6323 佐藤一世6333 田中悠登6450 岸本大紀6727 中倉啓敦6959
+國學院大|青木瑠郁6316 平林清澄6732 山本歩夢6207 藤本竜6148 伊地知賢造7227 島崎慎愛5959 上原琉翔6321 高山豪起6532 坂本健悟6914 瀬尾秀介6945
+順天堂大|野村優作6303 三浦龍司6811 伊豫田達弥6222 石井一希6346 四釜峻佑7019 村尾雄己6115 海老澤憲伸6304 平駿介6417 藤原優希7019 西澤侑真6842
+早稲田大|間瀬田純平6323 石塚陽士6805 井川龍人6158 佐藤航希6218 伊藤大志7149 北村光5858 鈴木創士6412 伊福陽太6520 菖蒲敦司6912 菅野雄太7006
+法政大|松永伶6300 内田隼太6753 川上有生6252 扇育6219 細迫海気7249 武田和馬5918 宮岡幸大6346 宗像直輝6416 中園慎太朗6846 高須賀大勢7029
+創価大|横山魁哉6302 P.ムルワ6729 山森龍暁6258 嶋津雄大6220 野沢悠真7326 濱野将基5912 葛西潤6243 桑田大輔6507 緒方貴典6823 石丸惇那7115
+城西大|野村颯斗6313 斎藤将也6846 V.キムタイ6241 鈴木健真6424 山本唯翔7004 大沼良太郎6032 林晃耀6358 桜井優我6535 平林樹6911 山中秀真6958
+東洋大|児玉悠輔6340 石田洸介7004 小林亮太6233 柏優吾6304 前田義弘7121 西村真周6013 熊崎貴哉6435 木本大地6416 九嶋恵舜6836 清野太雅7004
+東京国際大|山谷昌也6309 丹所健6806 白井勇佑6244 Y.ヴィンセント6000 川端拳史7350 吉住颯6149 山岸柊斗6421 宗像聖6632 村松敬哲6907 堀畑佳吾7020
+明治大|富田峻平6244 小澤大輝6843 森下翔太6205 尾﨑健斗6248 吉川響7509 堀颯介5933 杉彩文海6243 加藤大誠6506 下條乃將7053 漆畑瑠人7153
+帝京大|小野隆一朗6330 西脇翔太6913 小林大晟6412 柴戸遼太6252 新井大貴7233 山田一輝6058 北野開平6459 山中博生6452 末次海斗6957 日高拓夢7023
+山梨学院大|木山達哉6305 B.ムルア6722 村上大樹6431 北村惇生6246 新本駿7555 高田尚暉5953 石部夏希6358 伊東大暉6525 高木翔瑛7118 篠原楓6949
+東海大|梶谷優斗6407 石原翔太郎6709 花岡寿哉6221 越陽汰6231 杉本将太7532 川上勇士5946 竹割真6520 神薗竜馬6700 竹村拓真6921 丸山真孝7255
+大東文化大|久保田徹6324 P.ワンジル7135 入濵輝大6425 大野陽人6316 菊地駿介7321 佐竹勇樹5924 金田龍心6435 木山凌6619 大谷章紘6946 谷口辰熙7003
+日本体育大|山崎丞6308 藤本珠輝6811 漆畑徳輝6236 分須尊紀6606 吉冨純也7632 内山峻一5953 名村樹哉6403 廣澤優斗6529 盛本聖也6950 大森椋太7044
+立教大|林虎大朗6405 國安広人6937 関口絢太6401 馬場賢人6408 相澤拓摩7700 内田賢利6030 服部凱杏6428 山本羅生6550 中山凜斗6944 安藤圭佑7115
+国士舘大|綱島辰弥6317 P.カマウ6754 山本龍神6440 清水悠雅6416 山本雷我7309 勝部愛大6212 西田大智6607 鈴木伸弥6608 福井大夢7426 川勝悠雅7147
+関東学生連合|新田颯@育英大6259 工藤大和@麗澤大7007 内野李彗@関東学院大6617 山田拓人@拓殖大6451 橋本章央@芝浦工業大7238 波多江隆人@日本歯科大6239 榎本晃大@明治学院大6539 佐藤碧@平成国際大6818 皆川和範@筑波大7014 貝川裕亮@慶應義塾大7331
+専修大|千代島宗汰6429 D.キサイサ6905 成島航己6345 新井友裕6546 冨永裕憂7530 粟江倫太郎5930 中山敦貴6636 野下稜平6617 南里樹7232 小島光佑7558`;
+const D98=`青山学院大|志貴勇斗6125 近藤幸太郎6709 太田蒼生6100 飯田貴之6146 若林宏樹7046 髙橋勇輝5903 岸本大紀6239 佐藤一世6449 中村唯翔6715 中倉啓敦6750
+順天堂大|平駿介6352 三浦龍司6744 伊豫田達弥6119 石井一希6131 四釜峻佑7144 牧瀬圭斗5822 西澤侑真6408 津田将希6429 野村優作7039 近藤亮太7045
+駒澤大|唐澤拓海6119 田澤廉6613 安原太陽6401 花尾恭輔6242 金子伊吹7119 佃康平5853 白鳥哲汰6412 鈴木芽吹6747 山野力6847 青柿響6944
+東洋大|児玉悠輔6207 松山和希6702 佐藤真優6246 木本大地6417 宮下隼人7222 九嶋恵舜5919 梅崎蓮6413 蝦夷森章太6504 前田義弘6859 清野太雅6850
+東京国際大|山谷昌也6149 Y.ヴィンセント6702 丹所健6055 堀畑佳吾6311 倉掛響7358 林優策5933 冨永昌輝6406 村松敬哲6537 宗像聖6957 野澤巧理6906
+中央大|吉居大和6040 手島駿6852 三浦拓朗6238 中野翔太6217 阿部陽樹7158 若林陽大5848 居田優太6549 中澤雄大6502 湯浅仁6831 井上大輝7109
+創価大|葛西潤6221 P.ムルワ6641 桑田大輔6402 嶋津雄大6108 三上雄太7332 濱野将基5904 新家裕太郎6342 吉田凌6546 中武泰希7047 松田爽汰6927
+國學院大|藤木宏太6126 伊地知賢造6751 山本歩夢6159 中西大翔6150 殿地琢朗7243 原秀寿6002 木付琳6622 石川航平6542 平林清澄6807 相澤龍明7108
+帝京大|小野隆一朗6151 中村風馬6710 遠藤大地6139 寺嶌渓一6330 細谷翔馬7033 北野開平5959 福島渉太6503 橋本尚斗6721 森田瑛介7029 西脇翔太7031
+法政大|内田隼太6158 鎌田航生6711 小泉樹6320 河田太一平6234 細迫海気7433 武田和馬5840 中園慎太朗6409 稲毛崇斗6620 清家陸6922 川上有生7039
+東海大|市村朋樹6124 松崎咲人7001 神薗竜馬6346 本間敬大6319 吉田響7044 川上勇士5853 越陽汰6309 入田優希6553 竹村拓真6936 吉冨裕太7253
+神奈川大|巻田理空6203 西方大珠6839 宇津野篤6337 小林政澄6308 山﨑諒介7159 横澤清己5935 川口慧6439 大泉真尋6556 小林篤貴6957 有村祐亮7027
+早稲田大|井川龍人6223 中谷雄飛6845 太田直希6223 石塚陽士6220 伊藤大志7324 栁本匡哉6013 鈴木創士6348 千明龍之佑6523 佐藤航希7042 山口賢助7042
+明治大|手嶋杏丞6213 鈴木聖人6911 児玉真輝6339 小澤大輝6223 下條乃將7454 杉本龍陽5928 富田峻平6302 櫛田佳希6601 加藤大誠7026 橋本大輝6911
+国士舘大|木榑杏祐6203 R.ヴィンセント6641 荻原陸斗6406 三代和弥6309 山本雷我7350 福井大夢5933 清水拓斗6531 山本龍神6644 綱島辰弥6909 望月武7220
+中央学院大|栗原啓吾6447 吉田礼志7013 武川流以名6310 伊藤秀虎6437 吉本光希7317 工藤巧夢5847 松井尚希6515 馬場竜之介6608 吉田光汰7053 中島稜貴7026
+日本体育大|髙津浩揮6358 藤本珠輝6721 大畑怜士6247 分須尊紀6331 吉冨純也7430 盛本聖也6136 漆畑徳輝6614 九嶋大雅6849 大内宏樹7145 佐藤慎巴7040
+山梨学院大|木山達哉6214 P.オニエゴ6649 高田尚暉6407 伊東大暉6343 成毛志優7449 矢島洸一5925 川口航士郎6529 橘田大河6916 石部夏希7444 篠原楓7045
+駿河台大|清野太成6320 J.ブヌカ7019 町田康誠6335 今井隆生6658 永井竜二7659 小泉謙5847 新山舜心6526 出仙龍之介6656 田尻健7111 阪本大貴7011
+専修大|木村暁仁6124 髙瀨桂7104 D.キサイサ6634 水谷勇登6354 野下稜平7550 横山佑羽6002 国増治貴6411 岩間暁6729 服部友太7043 中山敦貴7358
+関東学生連合|中山雄太@日本薬科大6141 並木寧音@東京農業大6816 斎藤俊輔@立教大6347 村上航大@上武大6330 福谷颯太@筑波大7301 鈴木康也@麗澤大5913 田島公太郎@慶應義塾大6633 大野陽人@大東文化大6609 竹井祐貴@亜細亜大6903 諸星颯大@育英大6912`;
+const D97=`駒澤大|白鳥哲汰6347 田澤廉6727 小林歩6222 酒井亮太6409 鈴木芽吹7244 花崎悠紀5736 花尾恭輔6355 佃康平6448 山野力7004 石川拓慎6912
+創価大|福田悠一6315 P.ムルワ6717 葛西潤6241 嶋津雄大6249 三上雄太7205 濱野将基5849 原富慶季6312 永井大育6510 石津佳晃6814 小野寺勇樹7323
+東洋大|児玉悠輔6324 松山和希6715 前田義弘6355 吉川洋次6339 宮下隼人7209 九嶋恵舜6005 西山和弥6454 野口英希6415 小田太賀7008 清野太雅7112
+青山学院大|吉田圭太6318 中村唯翔6829 湯原慶吾6448 佐藤一世6309 竹石尚人7559 髙橋勇輝5813 近藤幸太郎6314 岩見秀哉6429 飯田貴之6920 中倉啓敦7017
+東海大|塩澤稀夕6305 名取燎太6730 石原翔太郎6205 佐伯陽生6543 西田壮志7312 川上勇士5845 本間敬大6415 濵地進之介6638 長田駿佑7022 竹村拓真7109
+早稲田大|井川龍人6317 太田直希6817 中谷雄飛6329 鈴木創士6303 諸冨湧7706 北村光5855 宍倉健浩6422 千明龍之佑6455 小指卓也6928 山口賢助7107
+順天堂大|三浦龍司6331 野村優作6805 伊豫田達弥6325 石井一希6335 津田将希7455 清水颯大5806 小島優作6520 西澤侑真6532 鈴木尚輝7037 原田宗広7057
+帝京大|小野寺悠6335 星岳6816 遠藤大地6256 中村風馬6400 細谷翔馬7152 三原魁人6311 寺嶌渓一6428 鳥飼悠生6506 橋本尚斗6925 山根昂希7119
+國學院大|藤木宏太6332 中西大翔6914 臼井健太6354 河東寛大6447 殿地琢朗7325 島﨑慎愛5839 徳備大輔6417 伊地知賢造6519 高嶌凌也7100 木下巧7015
+東京国際大|丹所健6345 Y.ヴィンセント6549 内田光6406 宗像聖6430 荒井雄哉7356 芳賀宏太郎6109 佐伯涼6310 熊谷真澄6628 加藤純平7127 杉崎翼7129
+明治大|児玉真輝6406 加藤大誠6948 小袖英人6443 櫛田佳希6352 鈴木聖人7334 前田舜平5946 丸山幸輝6444 大保海士6359 富田峻平7026 長倉奨美7117
+中央大|千守倫央6417 森凪也6938 吉居大和6502 三須健乃介6354 畝拓夢7626 若林陽大5845 中澤雄大6407 三浦拓朗6508 手島駿7008 川崎新太郎7031
+神奈川大|呑村大樹6316 井手孝一6733 山口慧6425 西方大珠6407 北﨑拓矢7419 宇津野篤5926 落合葵斗6547 安田響6537 高橋銀河7427 佐々木亮輔6958
+日本体育大|藤本珠輝6322 池田耀平6714 岩室天輝6440 福住賢翔6531 村越凌太7551 菅沼隆佑6022 森下滉太6425 大内宏樹6706 野上翔大6949 名村樹哉7204
+拓殖大|合田椋6331 J.ラジニ6717 新井遼平6605 佐藤広夢6518 石川佳樹7250 佐々木虎太郎6104 吉村陸6521 江口清洋6617 竹蓋草太7131 工藤翼7133
+城西大|砂岡拓磨6321 菊地駿弥6812 菅原伊織6528 梶川由稀6540 山本唯翔7303 野村颯斗5911 藤井正斗6502 新井颯人6718 宮下璃久7103 雲井崚太7302
+法政大|鎌田航生6300 河田太一平7039 松本康汰6443 清家陸6409 古海航7443 須藤拓海6015 田辺佑典6554 糟谷勇輝6609 川上有生7220 中園慎太朗7138
+国士舘大|山本龍神6434 R.ヴィンセント6709 清水拓斗6622 木榑杏祐6438 孝田拓海7505 曽根雅文5900 荻原陸斗6519 清水悠雅6655 三代和弥7311 綱島辰弥7154
+山梨学院大|新本駿6504 森山真伍7019 島津裕太6513 P.オニエゴ6215 星野一平7547 日影優哉5906 木山達哉6615 篠原楓6758 遠藤悠紀7257 渡邊晶紀7242
+関東学生連合|難波天@麗澤大6326 河村悠@亜細亜大7138 小島慎也@中央学院大6531 中山凛斗@立教大6533 杉浦慧@慶應義塾大7938 大川歩夢@東京経済大6004 小坂友我@日本大6454 高槻芳照@東京農業大6556 町田康誠@駿河台大7040 松川雅虎@芝浦工業大7050
+専修大|髙瀬桂6459 茅野雅博7130 金久保遥6642 国増治貴6730 野下稜平7915 南里樹6017 成島航己6707 水谷勇登6713 辻海里7218 服部友太7135`;
+const D96=`青山学院大|吉田圭太6131 岸本大紀6703 鈴木塁人6132 吉田祐也6030 飯田貴之7040 谷野航平5818 中村友哉6323 岩見秀哉6425 神林勇太6813 湯原慶吾6948
+東海大|鬼塚翔太6123 塩澤稀夕6713 西川雄一朗6221 名取燎太6137 西田壮志7204 館澤亨次5717 松崎咲人6303 小松陽平6424 松尾淳之介6955 郡司陽大6908
+國學院大|藤木宏太6118 土方英和6719 青木祐人6134 中西大翔6153 浦野雄平7045 島﨑慎愛5901 木付琳6431 河東寛大6610 茂原大悟7230 殿地琢朗6919
+帝京大|小野寺悠6132 星岳6729 遠藤大地6123 岩佐壱誠6211 平田幸四郎7440 島貫温太5956 中村風馬6413 鳥飼悠生6450 小森稜太6926 吉野貴大6843
+東京国際大|丹所健6302 伊藤達彦6618 Y.ヴィンセント5925 佐伯涼6253 山瀬大成7255 大上颯麻6026 真船恭輔6402 芳賀宏太郎6551 相沢悠斗6904 内山涼太7031
+明治大|小袖英人6209 加藤大誠6752 手嶋杏丞6222 金橋佳佑6259 鈴木聖人7149 前田舜平5848 阿部弘輝6140 櫛田佳希6617 村上純大7007 河村一輝7043
+早稲田大|中谷雄飛6130 太田智樹6705 井川龍人6352 千明龍之佑6225 吉田匠7356 半澤黎斗6049 鈴木創士6256 太田直希6530 新迫志希6917 宍倉健浩7023
+駒澤大|中村大聖6207 山下一貴6818 田澤廉6125 小島海斗6201 伊東颯汰7350 中村大成5846 小林歩6327 加藤淳6652 神戸駿介7037 石川拓慎7021
+創価大|米満怜6113 ムソニ・ムイル6758 原富慶季6316 福田悠一6155 築舘陽介7312 葛西潤6025 右田綺羅6515 鈴木大海6639 石津佳晃6944 嶋津雄大6840
+東洋大|西山和弥6315 相澤晃6557 吉川洋次6333 渡邉奏太6605 宮下隼人7025 今西駿介5734 蝦夷森章太6332 前田義弘6608 大澤駿7002 及川瑠音7240
+中央学院大|栗原啓吾6126 川村悠登6821 戸口豪琉6355 城田航6249 畝歩夢7246 武川流以名5825 吉田光汰6455 藤井雄大6709 有馬圭哉6856 石綿宏人7228
+中央大|千守倫央6327 川崎新太郎6901 三浦拓朗6332 池田勘汰6251 畝拓夢7249 若林陽大5925 森凪也6450 矢野郁人6721 大森太楽7005 二井康介7018
+拓殖大|竹蓋草太6340 J.ラジニ6618 馬場龍之介6253 吉原遼太郎6321 石川佳樹7256 玉澤拓海6027 兒玉陸斗6428 佐々木虎太郎6707 中井槙吾7026 清水崚汰7252
+順天堂大|原田宗広6343 藤曲寛人6828 橋本龍一6303 野口雄大6246 真砂春希7351 清水颯大5938 小畠隆太郎6452 西澤侑真6639 髙林遼哉7120 野田一輝7224
+法政大|久納碧6520 鎌田航生6908 岡原仁志6452 河田太一平6234 青木涼真7106 坪井慧6007 松澤拓弥6457 中園慎太朗6815 清家陸6952 増田蒼馬7112
+神奈川大|西方大珠6248 北﨑拓矢7112 越川堅太6437 小笠原峰士6333 井手孝一7201 森淳喜5930 川口慧6406 安田響6653 古和田響7153 荻野太成7053
+日本体育大|池田耀平6121 山口和也6825 亀田優太朗6554 太田哲朗6420 藤本珠輝7435 廻谷賢6000 大内一輝6514 嶋野太海6805 野上翔大7121 中川翔太7117
+日本大|横山徹6317 C.ドゥング6808 樋口翔太6243 武田悠太郎6406 廣田全規7439 宮﨑佑喜5821 松岡竜矢6531 若山岳6821 橋口大希7330 金子智哉7201
+関東学生連合|吉里駿@駿河台大6332 山口武@東京農業大7027 菅原伊織@城西大6312 上土井雅大@亜細亜大6324 外山結@育英大7419 竹上世那@流通経済大5905 宮田僚@麗澤大6611 吉井龍太郎@大東文化大6636 渡邊晶紀@山梨学院大7022 阿部飛雄馬@東京大7526
+国士舘大|荻原陸斗6525 R.ヴィンセント6646 長谷川潤6537 石川智康6349 鼡田章宏7700 曽根雅文5920 清水拓斗6512 清水悠雅6704 福田有馬7147 孝田拓海7133
+筑波大|西研人6246 金丸逸樹6924 猿橋拓己6433 大土手嵩6533 相馬崇史7537 岩佐一楽6110 杉山魁声6538 伊藤太貴6822 川瀬宙夢7105 児玉朋大7205`;
+const D95=`東海大|鬼塚翔太6243 湯澤舜6805 西川雄一朗6302 館澤亨次6237 西田壮志7118 中島怜利5806 阪口竜平6241 小松陽平6349 湊谷春紀6936 郡司陽大7012
+青山学院大|橋詰大慧6241 梶谷瑠哉6830 森田歩希6126 岩見秀哉6432 竹石尚人7452 小野田勇次5757 林奎介6218 飯田貴之6434 吉田圭太6850 鈴木塁人7010
+東洋大|西山和弥6235 山本修二6737 吉川洋次6233 相澤晃6054 田中龍誠7252 今西駿介5812 小笹椋6345 鈴木宗孝6444 中村拳梧7220 大澤駿7231
+駒澤大|片西景6244 山下一貴6809 中村大聖6240 加藤淳6403 伊東颯汰7223 中村大成5904 小島海斗6357 伊勢翔吾6450 堀合大輔7042 下史典7233
+帝京大|竹下凱6309 畔上和弥6916 遠藤大地6232 横井裕仁6305 小野寺悠7528 島貫温太5844 岩佐壱誠6428 鳥飼悠生6632 小森稜太6959 星岳6957
+法政大|佐藤敏也6243 坂東悠汰6901 岡原仁志6424 狩野琢巳6359 青木涼真7129 坪井慧5830 土井大輔6419 鎌田航生6628 大畑和真7055 鈴木亮平7209
+國學院大|藤木宏太6257 土方英和6753 青木祐人6301 茂原大悟6430 浦野雄平7054 江島崚太6017 蜂屋瑛拡6455 殿地琢朗6653 長谷勇汰7106 小中駿祐7306
+順天堂大|澤藤響6440 塩尻和也6645 橋本龍一6344 小林聖6457 山田攻7159 清水颯大6035 藤曲寛人6439 金原弘直6657 吉岡幸輝7104 鈴木雄人7315
+拓殖大|赤﨑暁6426 W.デレセ6747 馬場祐輔6310 石川佳樹6413 戸部凌佑7232 硴野魁星6106 吉原遼太郎6532 白髪大輝6702 清水崚汰7141 松岡涼真7141
+中央学院大|川村悠登6314 髙橋翔也6941 栗原啓吾6407 有馬圭哉6322 高砂大地7308 樋口陸6014 吉田光汰6530 大濱輝6600 釜谷直樹7144 石綿宏人7223
+中央大|中山顕6236 堀尾謙介6744 三須健乃介6459 池田勘汰6343 岩原智昭7624 舟津彰馬6045 関口康平6505 矢野郁人6629 苗村隆広7059 川崎新太郎7155
+早稲田大|中谷雄飛6242 太田智樹7108 千明龍之佑6330 清水歓太6305 大木皓太7541 渕田拓臣5957 真柄光佑6456 太田直希6642 新迫志希7100 小澤直人7158
+日本体育大|池田耀平6310 山口和也6911 岩室天輝6509 廻谷賢6446 室伏穂高7417 濵田諒5944 志賀康太6446 森田諒太6710 林田元輝7044 中川翔太7320
+日本大|横山徹6424 P.ワンブィ6618 野田啓太6622 武田悠太郎6335 鈴木康平7458 宮﨑佑喜6041 加藤拓海6441 松木之衣6644 阿部涼7210 金子智哉7332
+東京国際大|モグス・タイタス6250 伊藤達彦6836 真船恭輔6337 相沢悠斗6435 加藤純平7737 河野歩6020 芳賀宏太郎6428 山瀬大成6621 浦馬場裕也7242 内山涼太7336
+神奈川大|山藤篤司6322 越川堅太6919 井手孝一6329 枝村高輔6534 小笠原峰士7757 荻野太成5929 多和田涼介6458 安田響6710 北﨑拓矢7017 佐久間勇起7416
+明治大|鈴木聖人6311 中島大就7026 阿部弘輝6207 三輪軌道6328 酒井耀史7502 前田舜平5941 小袖英人6548 角出龍哉6711 村上純大7103 坂口裕之7845
+国士舘大|住吉秀昭6254 R.ヴィンセント6712 多喜端夕貴6522 戸澤奨6604 鼡田章宏7421 高田直也6112 長谷川潤6626 藤江千紘6719 石川智康7159 加藤直人7407
+大東文化大|新井康平7115 川澄克弥7122 齋藤諒6434 奈良凌介6314 佐藤弘規7242 藤岡賢蔵5956 三ツ星翔6433 片根洋平6742 谷川貴俊7133 中神文弘7257
+城西大|鈴木勝彦6355 金子元気7055 中島公平6639 西嶋雄伸6432 服部潤哉7409 松尾鴻雅6134 雲井崚太6711 大石巧6754 中原佑仁7144 大里凌央7124
+関東学生連合|近藤秀一@東京大6708 西沢晃佑@駿河台大7057 鈴木大海@創価大6558 国川恭朗@麗澤大6529 相馬崇史@筑波大7445 古林潤也@防衛大6002 田中健祐@東京農業大6441 鈴木悠太@平成国際大6627 鈴木陸@明治学院大7147 米井翔也@亜細亜大7437
+山梨学院大|清水鐘平6633 永戸聖7003 中村幸成6656 宮地大輝6503 久保和馬7541 池田眞臣6130 川口竜也6602 山田大輔6723 森山真伍7223 片山優人7315
+上武大|齋藤優6608 太田黒卓7019 鴨川源太6543 石井僚6405 橋立旋7611 佐々木守6218 坂本貫登6630 岩崎大洋6905 松下恭一郎7521 大森樹7534`;
+const D=`國學院大|青木瑠郁6028 上原琉翔6708 野中恒亨6122 辻原輝6059 髙石樹7005 後村光星5844 高山豪起6054 飯國新太6401 野田顕臣6753 尾熊迅斗6833
+中央大|藤田大智6037 溜池一太6606 本間颯6008 岡田開成6037 柴田大地7216 並川颯太5736 七枝直6317 佐藤大介6434 吉居駿恭6847 吉中祐太7033
+関東学生連合|川﨑颯@筑波大6038 古橋希翁@駿河台大6759 大島史也@法政大6321 本多健亮@東京大大学院6325 髙橋歩夢@明治学院大7639 山中寿世夢@国士舘大5926 秋吉拓真@東京大6253 横尾皓@芝浦工大6528 染谷雄輝@日本薬科大6913 佐野颯人@武蔵野学院大6833
+東洋大|松井海斗6043 西村真周7024 迎暖人6206 緒方澪那斗6204 宮崎優7338 内堀勇5911 濱中尊6320 網本佳悟6553 久保田琉月7011 薄根大河6857
+中央学院大|近田陽路6045 市川大世6742 坂本駿6307 長友英吾6219 米田昂太7229 小松裕大朗5855 三角洸太6421 黒谷優6452 山中航太6949 成川翔太7032
+駒澤大|小山翔也6048 桑田駿介6619 帰山侑大6051 村上響6324 安原海晴7138 伊藤蒼唯5650 谷中晴6338 山川拓馬6434 菅谷希弥6917 佐藤圭汰6731
+城西大|柴田侑6051 V.キムタイ6509 小林竜輝6149 桜井優我6303 斎藤将也6928 大沼良太郎5852 山中達貴6258 小田伊織6526 中島巨翔6830 岩田真之7011
+早稲田大|吉倉ナヤブ直希6058 山口智規6547 山口竣平6154 鈴木琉胤6001 工藤慎作6946 山﨑一吹5831 間瀬田純平6358 堀野正太6609 小平敦之6745 瀬間元輔6940
+日本体育大|平島龍斗6101 田島駿介6741 荻野桂輔6337 山崎丞6307 浦上和樹7438 山上勇希6004 二村昇太朗6304 吉田黎大6520 佐藤大和6903 夏見虹郎6907
+順天堂大|池間凛斗6120 吉岡大翔6630 井上朋哉6133 川原琉人6157 小林侑世7031 谷本昂士郎5858 玉目陸6221 永原颯磨6404 石岡大侑6823 山本悠6820
+東京農業大|栗本航希6121 前田和摩6632 原田洋輔6224 深堀優6234 小島岳斗7512 梅原悠良6033 内田温規6457 菅原匠人6555 菅野優空6935 井坂光7210
+神奈川大|酒井健成6121 宮本陽叶6724 新妻玲旺6312 平川瑠星6204 三原涼雅7422 大岩蓮5744 滝本朗史6409 遠藤優裕6648 花井創6844 志食隆希6919
+山梨学院大|平八重充希6133 B.キピエゴ6543 占部大和6326 阿部紘也6446 弓削征慶7200 南葉聖琥6039 大杉亮太朗6407 松岡一星6501 和田瑛登6951 田原匠真7114
+東海大|兵藤ジュダ6141 花岡寿哉6800 草刈恭弓6228 南坂柚汰6122 永本脩7239 水野夢大6049 鈴木天智6339 ロホマン シュモン6505 中野純平6931 竹割真6947
+創価大|黒木陽向6143 S.ムチーニ6601 織橋巧6204 山口翔輝6244 野沢悠真7131 小池莉希5648 石丸惇那6446 衣川勇太6514 榎木凜太朗7006 齊藤大空7044
+大東文化大|大濱逞真6146 棟方一楽6929 菅﨑大翔6411 松浦輝仁6148 上田翔大7329 戸田優真6115 中澤真大6451 照井海翔6644 入濵輝大6928 赤星龍舞7156
+青山学院大|小河原陽琉6147 飯田翔大6629 宇田川瞬矢6151 平松享祐6045 黒田朝日6716 石川浩輝5715 佐藤愛斗6249 塩出翔太6345 佐藤有一6738 折田壮太6759
+日本大|山口彰太6208 S.キップケメイ6542 冨田悠晟6230 片桐禅太6241 鈴木孔士7159 山口聡太5919 天野啓太6338 山口月暉6646 中澤星音6933 大仲竜平6940
+東京国際大|小柴裕士郎6302 R.エティーリ6612 菅野裕二郎6207 久保遼人6312 荒谷俊輔7610 中山拓真5853 大村良紀6438 前田寛明6455 川内琉生6939 久保茉潤6926
+帝京大|原悠太6309 楠岡由浩7150 島田晃希6144 谷口颯太6151 浅川侑大7151 廣田陸5831 柴戸遼太6307 松井一6434 尾崎仁哉6755 鎗田大輝6843
+立教大|吉屋佑晟6327 馬場賢人6954 原田颯大6256 國安広人6218 木島陸7430 野口颯汰5902 小倉史也6519 山下翔吾6654 永井駿7059 鈴木愛音7039`;
+const parse=(d,e)=>d.trim().split("\n").map(l=>{const i=l.indexOf("|"),t=l.slice(0,i);return{t,r:l.slice(i+1).match(/.+?\d{4}(?= |$)/g).map(s=>{s=s.trim();const v=s.slice(-4),[n,u]=s.slice(0,-4).split("@");return{n,u:u||t,g:!!u,e,s:+v.slice(0,2)*60+ +v.slice(2)}})}});
+const R=[...parse(D,102),...parse(D101,101),...parse(D100,100),...parse(D99,99),...parse(D98,98),...parse(D97,97),...parse(D96,96),...parse(D95,95)];
+const S=[["大手町→鶴見",21.3,"六郷橋",17.8],["鶴見→戸塚",23.1,"権太坂",15.2],["戸塚→平塚",21.4,"遊行寺坂",5.5],["平塚→小田原",20.9,"酒匂橋",17],["小田原→芦ノ湖",20.8,"小涌園前",11.7],["芦ノ湖→小田原",20.8,"小涌園前",9],["小田原→平塚",21.3,"二宮",11.7],["平塚→戸塚",21.4,"遊行寺坂",15.6],["戸塚→鶴見",23.1,"権太坂",8],["鶴見→大手町",23,"蒲田",6]];
+const CP="蒲田15.2|横浜駅前8.2,権太坂15.2|藤沢7.6,茅ヶ崎14.3,湘南大橋18.1|二宮8.9,酒匂橋15.2|函嶺洞門3.5,大平台7,小涌園前11.7,芦之湯15.8,元箱根18.7|芦之湯4.8,小涌園前9,大平台13.4,函嶺洞門17|二宮11.6,大磯18.3|茅ヶ崎6.7,遊行寺坂15.6,影取18.4|権太坂7.7,横浜駅前14.5,生麦20.2|蒲田5.9,新八ツ山橋13.3,田町16.5,御成門18.1,馬場先門20.1".split("|").map(s=>s.split(",").map(x=>{const d=x.match(/[\d.]+$/)[0];return[x.slice(0,-d.length),+d]}));
+// [名前, 秒（負は短縮）, 出やすさ, 限定の区]
+const I=[["給水成功",-10,18],["お守り",-15,15],["追い風",-25,12],["監督の檄",-40,8],["厚底シューズ",-60,5],["ゾーン突入",-120,2],["山の神",-180,2,5],["下りの鬼",-150,2,6],["号砲ダッシュ",-90,2,1],["花の2区の大エース",-120,2,2],["湘南の風",-90,2,3],["準エースの覚醒",-90,2,4],["復路の流れに乗る",-90,2,7],["遊行寺の坂上り",-100,2,8],["裏の花形",-100,2,9],["大手町の大歓声",-90,2,10],["平常心",0,12],["靴ひもがほどけた",10,15],["向かい風",20,11],["腹痛",45,6],["オーバーペース",75,4],["脱水症状",150,2]];
+const $=id=>document.getElementById(id);
+const f=s=>{s=Math.round(s);return(s/3600|0)+":"+String(s/60%60|0).padStart(2,0)+":"+String(s%60).padStart(2,0)};
+const esc=s=>s.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const shuf=a=>{for(let i=a.length;--i>0;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pool=k=>I.filter(x=>!x[3]||x[3]==k+1);
+const pct=(x,k)=>(x[2]/pool(k).reduce((a,y)=>a+y[2],0)*100).toFixed(1)+"%";
+const eff=v=>v<0?-v+"秒短縮":v>0?v+"秒遅れ":"変化なし";
+function item(k){const p=pool(k);let r=Math.random()*p.reduce((a,x)=>a+x[2],0);return p.find(x=>(r-=x[2])<0)||p[0]}
+// 監督: [大学, 監督, 特徴, 条件, 秒]
+const M=[["青山学院大","原晋","勝ちパターンを作る","top10",0],["駒澤大","藤田敦史","王道のスピード","fast",13],["國學院大","前田康弘","終盤の粘り",[8,9,10],12],["中央大","藤原正和","スピードで先手",[1,2,3],12],["早稲田大","花田勝彦","山の強化",[5,6],18],["順天堂大","長門俊介","山下りの育成",[6],36],["創価大","榎木和貴","堅実な往路",[1,2,3,4,5],7],["東洋大","酒井俊幸","その1秒を削る",[1,2,3,4,5,6,7,8,9,10],4],["帝京大","中野孝行","雑草の粘り","slow",7],["法政大","坪田智夫","復路の勝負強さ",[7,8],18],["東海大","西出仁明","スピードの東海","fast",13],["神奈川大","中野剛","堅実なつなぎ",[3,4],18],["明治大","大志田秀次","エース区間の勝負",[2],36],["城西大","櫛部静二","山上りの科学",[5],36],["日本体育大","玉城良二","選手の育成","lowhalf",8],["日本大","新雅弘","エースと鍛錬",[2,9],18],["東京国際大","中村勇太","3区の快走",[3],36],["中央学院大","川崎勇二","着実な浮上","rose",10],["拓殖大","治郎丸健一","立て直す力","fell",10],["国士舘大","小川博之","下位からの反撃","low30",13],["大東文化大","真名子圭","再建の攻め","lowhalf",8],["山梨学院大","大﨑悟史","伝統の底力","fell",10],["上武大","諏訪利成","地道な強化","slow",7],["筑波大","木路修平","科学で備える","bad",10],["専修大","長谷川淳","古豪の意地","low30",13],["駿河台大","後藤宣広","ピンチに強い","bad",10],["立教大","高林祐介","新鋭の勢い","rose",10],["東京農業大","小指徹","波に乗る","good",7]];
+const cond=c=>Array.isArray(c)?`${c.length==10?"全区間":c.join("・")+"区"}で`:{top10:"上位10％にいる区で",fast:"区間上位30％の選手なら",slow:"区間下位半分の選手なら",lowhalf:"順位が下位半分の区で",low30:"順位が下位30％の区で",rose:"前の区で順位を上げたら",fell:"前の区で順位を下げたら",bad:"遅くなるアイテムを引いたら",good:"速くなるアイテムを引いたら"}[c];
+// 大学カラー（実際のユニフォームに近い色）。エンブレムはゲーム独自の意匠
+const UC={"青山学院大":"#00794f","駒澤大":"#6f559c","國學院大":"#7a1f5c","中央大":"#c0142f","早稲田大":"#8e1728","順天堂大":"#1b4796","創価大":"#1457a8","東洋大":"#17244d","帝京大":"#c31322","法政大":"#c75a00","東海大":"#1767b5","神奈川大":"#123a6e","明治大":"#3d1d5e","城西大":"#9b1b45","日本体育大":"#0a4ea2","日本大":"#b83c68","東京国際大":"#142f6b","中央学院大":"#7a1f2b","拓殖大":"#c4510a","国士舘大":"#0d2f6e","大東文化大":"#23793a","山梨学院大":"#0a57a6","上武大":"#2455a4","筑波大":"#3567a8","専修大":"#0b6b3a","駿河台大":"#a51e33","立教大":"#5b2c83","東京農業大":"#1e6b45","関東学生連合":"#3f4756"};
+const emblem=(s,col)=>`<svg class="em" viewBox="0 0 60 68" aria-hidden="true"><path d="M3 4H57V38Q55 56 30 65Q5 56 3 38Z" fill="#fff" stroke="#e8c45a" stroke-width="4"/><path d="M5 40L55 12V24L9 50Z" fill="${col}" opacity=".25"/><text x="30" y="43" text-anchor="middle" font-size="30" font-weight="bold" font-family="serif" fill="${col}">${s}</text></svg>`;
+const uface=(team,sub,body)=>{const col=UC[team]||"#3f4756",ch=team=="日本体育大"?"体":team=="日本大"?"日":team=="関東学生連合"?"連":team[0];return`<div class="uni" style="--u:${col}"><header>${emblem(ch,col)}<div>${team}<small>${sub}</small></div></header><div class="body">${body}</div></div>`};
+const ICON={"給水成功":"🥤","お守り":"🧧","追い風":"🍃","監督の檄":"📣","厚底シューズ":"👟","ゾーン突入":"⚡","山の神":"⛰️","下りの鬼":"👹","平常心":"😌","靴ひもがほどけた":"🪢","向かい風":"🌪️","腹痛":"🤢","オーバーペース":"🥵","脱水症状":"💧","号砲ダッシュ":"🔫","花の2区の大エース":"🌸","湘南の風":"🌊","準エースの覚醒":"🔥","復路の流れに乗る":"🚀","遊行寺の坂上り":"💪","裏の花形":"🌟","大手町の大歓声":"🎉"};
+const iface=(x,m)=>{const bad=x[1]>0,rare=x[2]<=2?"超レア":x[2]<=6?"レア":"ノーマル";return`<div class="item ${bad?"ng":x[2]<=2?"sr":x[2]<=6?"r":"n"}"><header><span>${rare}</span><span>${x[3]?x[3]+"区限定":bad?"ピンチ":"全区間"}</span></header><i>${ICON[x[0]]||"🎴"}</i><b>${x[0]}</b><div class="time">${eff(x[1])}</div><small>出る確率 ${pct(x,k)}${m!=null?`<br>監督：${mdesc(m)}`:""}</small></div>`};
+const mdesc=i=>`${cond(M[i][3])}${M[i][3]=="top10"?"タイム1％短縮":M[i][4]+"秒短縮"}`;
+const mface=i=>uface(M[i][0],"監督カード",`<b>${M[i][1]}監督</b><p>${M[i][2]}</p><p class="fx">📣 ${mdesc(i)}</p>`);
+function bonus(p){if(p.m==null)return 0;const[,,,c,v]=M[p.m],n=P.length,r=p.last;let ok;
+if(Array.isArray(c))ok=c.includes(k+1);else if(c=="fast")ok=p.c.s<=cut.good;else if(c=="slow")ok=p.c.s>cut.mid;else if(c=="bad")ok=p.i[1]>0;else if(c=="good")ok=p.i[1]<0;else if(!r)ok=false;else ok={top10:r<=Math.ceil(n*.1),lowhalf:r>n/2,low30:r>n*.7,rose:p.last2&&r<p.last2,fell:p.last2&&r>p.last2}[c];
+return ok?(c=="top10"?Math.round((p.c.s+p.i[1])*.01):v):0}
+let P,k,turn,ord,deck,lv,stage,step,logBase,cut,paused=false,speed=1;
+const KEY="ekiden-save";
+function save(log){try{if(log!==undefined)localStorage.setItem(KEY+"-log",log);localStorage.setItem(KEY,JSON.stringify({P,k,turn,ord,deck,lv,stage,step,speed}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.P?s:null}catch(e){return null}}
+function resume(){const s=load();if(!s)return setup();({P,k,turn,ord,deck,lv,stage,step,speed}=s);let log="";try{log=localStorage.getItem(KEY+"-log")||""}catch(e){}$("log").innerHTML=logBase=log;if(k<10)setCut();
+({mgr:mgrDraw,draw:nextTurn,ready,race,next:between,end:result})[stage]()}
+function course(off){const c=$("course");c.hidden=off;if(off)return;c.innerHTML=`<div class="way"><span>往路 ▶ 芦ノ湖</span><span>復路 ▶ 大手町</span></div><ol>${S.map((_,i)=>`<li class="${i<k?"past":i==k?"now":""}">${i==k?"🏃":i<k?"✓":""}<b>${i+1}区</b></li>`).join("")}</ol><p>${k<10?`現在 <b>${k+1}区</b>　${S[k][0]}　${S[k][1]}km`:"🏁 全区間ゴール"}</p>`}
+function view(html,label,fn){course(html.includes('id="num"'));$("app").innerHTML=html+(label?`<p><button class="go" id="next">${label}</button></p>`:"");if(label)$("next").onclick=fn;scrollTo(0,0)}
+const fill=(id,n,label)=>{const old=[...$(id).querySelectorAll("input")].map(e=>e.value);$(id).innerHTML=Array.from({length:Math.max(0,Math.min(30,n||0))},(_,i)=>`<input aria-label="${label}${i+1}の名前" placeholder="${label}${i+1}" maxlength="12">`).join("");$(id).querySelectorAll("input").forEach((e,i)=>e.value=old[i]||"")};
+function setup(){$("log").innerHTML="";view(`${load()?'<p><button class="go" id="res">レースの途中から再開</button></p><p><small>新しく始めると、保存中のレースは消えます。</small></p>':""}<p>第95〜102回大会の選手カードで対戦します。10チーム以上なら監督カードも使います。</p>
+<p><label>① プレイする人数（1〜30）<input id="num" type="number" inputmode="numeric" min="1" max="30" value="2"></label></p><p><label>② チーム数（2〜30）<input id="tm" type="number" inputmode="numeric" min="2" max="30" value="10"></label></p>
+<p><label>CPUの強さ <select id="lv"><option value="1">1（弱い）</option><option value="2">2</option><option value="3" selected>3（ふつう）</option><option value="4">4</option><option value="5">5（強い）</option></select></label></p><div id="names"></div><p>CPUの名前（空欄はCPU1、CPU2…）</p><div id="cpus"></div><p id="err" role="alert"></p>`,"新しいレースを始める",start);
+if($("res"))$("res").onclick=resume;
+const names=()=>{const n=Math.floor(+$("num").value),t=Math.floor(+$("tm").value);fill("names",n,"プレイヤー");fill("cpus",Math.min(t,30)-n,"CPU")};$("num").oninput=$("tm").oninput=names;names()}
+function start(){const n=+$("num").value,t=+$("tm").value;
+if(!(Number.isInteger(n)&&Number.isInteger(t)&&n>=1&&n<=30&&t>=2&&t<=30&&t>=n)){$("err").textContent="人数は1〜30、チーム数は2〜30で、人数以上の数を入れてください。";return}
+const make=(id,len,label,cpu)=>{const e=[...$(id).querySelectorAll("input")];return Array.from({length:len},(_,i)=>({n:esc(e[i]?.value.trim()||`${label}${i+1}`),cpu,t:0}))};
+lv=+$("lv").value;P=[...make("names",n,"プレイヤー",false),...make("cpus",t-n,"CPU",true)];k=0;turn=0;$("log").innerHTML="";
+if(t<10){save("");return section()}
+const ids=shuf(M.map((_,i)=>i));P.forEach((p,i)=>p.m=ids[i%ids.length]);stage="mgr";save("");mgrDraw()}
+function mgrDraw(){while(P[turn]&&P[turn].cpu)turn++;const p=P[turn];if(!p)return view(`<h2>監督が決まりました</h2><div class="tv">${P.map(q=>`<div class="row"><b></b><span></span><div>${q.n}<small>${M[q.m][1]}監督（${M[q.m][0]}）：${mdesc(q.m)}</small></div></div>`).join("")}</div>`,"1区のカードを引く",section);
+save();stack(`${p.n}の監督`,"監督カードを引く",mface(p.m),"",a=>btn(a,"次へ",()=>{turn++;mgrDraw()}))}
+function setCut(){const v=R.map(t=>t.r[k].s).sort((a,b)=>a-b),at=q=>v[Math.round(v.length*q)-1];cut={lo:at(.1),hi:v[v.length-Math.round(v.length*.15)],good:at(.3),mid:at(.5)}}
+function section(){setCut();deck=R.map(t=>t.r[k]);P.forEach(p=>{delete p.c;delete p.i});ord=P.map((_,i)=>i).sort((a,b)=>P[a].t-P[b].t);turn=0;stage="draw";nextTurn()}
+function take(boost){const w=deck.map(c=>(c.s>=cut.hi?.2:c.s<=cut.lo?.3:1)*(boost&&c.s<=cut.good?4:1));let r=Math.random()*w.reduce((a,b)=>a+b,0),i=w.findIndex(x=>(r-=x)<0);return deck.splice(i<0?0:i,1)[0]}
+function cpuTake(){const a=take(),x=[0,.6,.3,0,.4,.8][lv];if(Math.random()>=x)return a;const b=take(),first=lv>3?a.s<=b.s:a.s>=b.s;deck.push(first?b:a);return first?a:b}
+const behind=p=>k>0&&p.t-Math.min(...P.map(q=>q.t))>=(k<5?300:480);
+function nextTurn(){let p;while((p=P[ord[turn]])&&p.cpu){p.c=cpuTake();p.i=item(k);turn++}
+if(!p)return ready();save();if(P.filter(q=>!q.cpu).length==1)return drawRunner();view(`<h2>${k+1}区　引く順番 ${turn+1}番目</h2><p><b>${p.n}</b>さんに端末を渡してください。</p>`,`${p.n}です。受け取りました`,drawRunner)}
+function stack(title,label,face,cls,done){view(`<h2>${title}</h2><div id="slot"><button class="deck" id="dk">${label}</button></div><div id="after"></div>`);$("dk").onclick=()=>{$("slot").innerHTML=`<div class="card flip ${cls}">${face}</div>`;done($("after"))}}
+function btn(box,label,fn){box.innerHTML=`<p><button class="go">${label}</button></p>`;box.firstChild.firstChild.onclick=fn}
+function drawRunner(){const p=P[ord[turn]],up=behind(p),c=p.c||(p.c=take(up)),all=R.filter(t=>t.r[k].e==c.e),rank=1+all.filter(t=>t.r[k].s<c.s).length;save();
+stack(`${p.n}の${k+1}区${up?"　🔥追い上げチャンス":""}`,"山札から選手を引く",uface(c.g?"関東学生連合":c.u,c.g?c.u:`第${c.e}回大会`,`<b>${c.n}</b><div class="time">${f(c.s)}</div><p class="fx">${k+1}区　区間${rank}位相当</p><small>第${c.e}回箱根駅伝（${c.e+1924}年1月）</small>`),"",a=>btn(a,"アイテムカードを引きに行く",drawItem))}
+function drawItem(){const p=P[ord[turn]],x=p.i||(p.i=item(k));save();
+stack(`${p.c.n}に使うアイテム`,"アイテムの山札を引く",iface(x,p.m),"",a=>btn(a,"カードを隠して次へ",()=>{turn++;nextTurn()}))}
+function ready(){stage="ready";save();view(`<h2>${k+1}区　${S[k][0]}</h2><p>全員の準備ができました。画面をみんなで見てください。</p>`,"レーススタート",()=>{
+P.forEach(p=>{p.b=bonus(p);p.prev=p.t;p.leg=p.c.s+p.i[1]-p.b;p.t+=p.leg;p.rk0=p.rank;let off=0;CP[k].forEach(([,d],j)=>{off+=Math.random()*12-6;p[j]=p.prev+p.leg*d/S[k][1]+off})});
+stage="race";step=0;logBase=$("log").innerHTML;save(logBase);race()})}
+const ms=s=>{s=Math.round(s);if(s>=3600)return f(s);return(s/60|0)+":"+String(s%60).padStart(2,0)};
+async function hold(t){for(let e=0;e<t||paused;){await wait(20);if(!paused)e+=20*speed}}
+const note=p=>`${p.c.n}（${p.c.e}回）・${p.i[0]} ${eff(p.i[1])}${p.b?`・📣${M[p.m][1]}監督 ${p.b}秒短縮`:""}`;
+const line=(n,mark,p,time)=>`<div class="row"><b>${n}</b>${mark}<div>${p.n}<small>${note(p)}</small></div><time>${time}</time></div>`;
+const panel=(title,rows,cls="")=>`<div class="tv ${cls}"><h3><span>${k+1}区</span>${title}</h3>${rows}</div>`;
+const seed=(o,n,key)=>P.length<=20?"":n<10?`<small class="in">シード圏 ${ms(o[10][key]-o[n][key])}差</small>`:`<small class="out">シードまで ${ms(o[n][key]-o[9][key])}</small>`;
+async function race(){paused=false;view(`<div class="ctl"><button class="go" id="pz">⏸ 一時停止</button> <label>速度 <select id="sp">${[.5,1,2,4,8].map(v=>`<option value="${v}"${v==speed?" selected":""}>${v}倍</option>`).join("")}</select></label><p id="st" role="status"></p></div>`);
+$("sp").onchange=e=>{speed=+e.target.value;save()};$("pz").onclick=e=>{paused=!paused;e.target.textContent=paused?"▶ 再開":"⏸ 一時停止"};
+$("log").innerHTML=logBase;P.forEach(p=>p.rank=p.rk0);let count=0;
+for(const [name,key] of [...CP[k].map(([n,d],j)=>[`${n}（${d}km）`,j]),[k==4?"往路ゴール 芦ノ湖":k==9?"総合ゴール 大手町":`${k+1}区→${k+2}区 中継所`,"t"]]){
+const o=[...P].sort((a,b)=>a[key]-b[key]),bd=document.createElement("section"),done=[];bd.className="pair";if(P.length>20)bd.classList.add("seeded");
+bd.innerHTML=panel(`${name}　通過順位`,"")+panel("個人タイム順位","","solo");$("log").prepend(bd);const [pass,solo]=bd.children;
+for(let n=0;n<o.length;n++){const live=count++>=step;if(live){$("st").textContent=`${name}を通過中　${n}/${o.length}チーム`;await hold(Math.max(500,5000/o.length))}
+const p=o[n],d=p.rank?p.rank-(n+1):0;p.rank=n+1;
+pass.insertAdjacentHTML("beforeend",line(n+1,`<span class="${d>0?"up":d<0?"dn":""}" aria-label="${d>0?"順位上昇":d<0?"順位下降":"変動なし"}">${d>0?"▲":d<0?"▼":"―"}</span>`,p,f(p[key])+(n?`<small>+${ms(p[key]-o[0][key])}</small>`:"")+seed(o,n,key)));
+done.push(p);done.sort((a,b)=>(a[key]-a.prev)-(b[key]-b.prev));
+solo.innerHTML=solo.firstElementChild.outerHTML+done.map((q,i)=>line(i+1,"<span></span>",q,ms(q[key]-q.prev))).join("");if(live){step=count;save()}}
+if(count>=step)await hold(2000)}
+$("log").insertAdjacentHTML("afterbegin",panel("区間順位 トップ5",[...P].sort((a,b)=>a.leg-b.leg).slice(0,5).map((p,i)=>line(i+1,"<span>★</span>",p,ms(p.leg))).join(""),"best"));
+P.forEach(p=>{p.last2=p.last;p.last=p.rank});k++;stage=k<10?"next":"end";save($("log").innerHTML);stage=="next"?between():result()}
+function between(){view(`<h2>${k}区が終了しました</h2>`,`${k+1}区のカードを引く`,section)}
+function result(){const o=[...P].sort((a,b)=>a.t-b.t),s=P.length>20;view(`<h2>優勝は${o[0].n}！　${f(o[0].t)}</h2><div class="tv${s?" seeded":""}"><h3>総合順位${s?"（10位までシード権）":""}</h3>${o.map((p,i)=>`<div class="row"><b>${i+1}</b><span></span><div>${p.n}${s&&i<10?" 🎽シード":""}${p.m!=null?`<small>${M[p.m][1]}監督</small>`:""}</div><time>${f(p.t)}${i?`<small>トップと ${ms(p.t-o[0].t)}</small>`:""}${seed(o,i,"t")}</time></div>`).join("")}</div>`,"もう一度遊ぶ",()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+"-log")}catch(e){}setup()})}
+setup();
+</script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script></body></html>
